@@ -25,3 +25,6 @@ purpur:
 
 package.7z: $(MINECRAFT_DEPS) $(WORLD_DEPS) $(EXTENSIONS_DEPS)
 	7z a -mx=9 -ms=on -v99m $@ $^
+
+unpack:
+	7z x package.7z.001
