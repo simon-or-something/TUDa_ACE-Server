@@ -13,7 +13,7 @@ EXTENSIONS_DEPS := mods plugins servers versions
 
 .PHONY: run fabric purpur
 
-all: clear package.7z
+all: clear package.7z git
 
 run: $(SERVER_NAME)
 	@bash -c '\
