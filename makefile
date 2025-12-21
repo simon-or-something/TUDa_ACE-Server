@@ -39,5 +39,10 @@ clear:
 unpack:
 	7z x package.7z.001
 
+git:
+	git add -A
+	git commit -am "$(shell cat commit)"
+	git push
+
 dbg:
 	echo "COMMIT="$$(( $(COMMIT) + 1 )) > commit
