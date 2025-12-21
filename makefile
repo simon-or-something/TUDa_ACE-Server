@@ -13,11 +13,13 @@ EXTENSIONS_DEPS := mods plugins servers versions
 
 .PHONY: run fabric purpur
 
+all: clear package.7z
+
 run: $(SERVER_NAME)
 	@bash -c '\
 	set -e; \
 	trap "kill 0" INT TERM; \
-	playit & \
+	playit > /dev/null & \
 	java $(JFLAGS) -jar $(SERVER_NAME) nogui; \
 	wait \
 	'
