@@ -13,7 +13,8 @@ EXTENSIONS_DEPS := mods plugins servers versions
 
 .PHONY: run fabric purpur
 
-all: clear package.7z git
+all: run
+backup: clear package.7z incr git
 
 run: $(SERVER_NAME)
 	@bash -c '\
@@ -44,5 +45,5 @@ git:
 	git commit -am "$(shell cat commit)"
 	git push
 
-dbg:
+incr:
 	echo "COMMIT="$$(( $(COMMIT) + 1 )) > commit
